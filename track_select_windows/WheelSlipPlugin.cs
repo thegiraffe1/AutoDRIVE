@@ -10,6 +10,8 @@ public sealed class WheelSlipPlugin : BasePlugin
 {
     public override void Load()
     {
+        WheelEncoderTelemetry.Initialize();
+        AddComponent<WheelEncoderSampler>();
         new Harmony("uiuc.autodrive.wheel-slip").PatchAll(typeof(WheelSlipPlugin).Assembly);
         Log.LogInfo("Wheel slip telemetry and HUD enabled");
     }

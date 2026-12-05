@@ -3,6 +3,19 @@
 This branch builds on the Windows extension port and adds wheel-slip telemetry
 and a live Slip HUD. The original extension-only branch remains `windows-extensions`.
 
+The encoder-rate extension also adds normal `V1 Wheel Encoders` sensor telemetry:
+paired rear-wheel angles (rad), wheel rotational rates (rad/s), a source session,
+sample sequence, physics progress and monotonic sample age. It samples the stock
+encoder sensors and their wheel RPM in LateUpdate and does not depend on wheel
+contact, body velocity/pose, collision or ground-truth telemetry. Immutable samples
+can be transported from another thread; paused physics does not generate new source
+samples. Existing fields remain unchanged, so older bridges ignore the additive key.
+The matching ROS bridge opts in with `wheel_speed_source:=encoder_velocity`; old
+plugins do not provide the data and that mode deliberately withholds odometry.
+Managed sensor/transport checks (no Unity execution) require .NET 10:
+`dotnet run --project tests/EncoderTelemetryChecks/Checks.csproj`.
+The plugin itself continues to target .NET 6.
+
 Features include built-in and custom track selection, switching and reset/lap
 state updates; autoconnect and safe disconnect; the TCP control API and Menu
 Map button; livery reload; Ground Truth and Mapping tabs with map/localization
