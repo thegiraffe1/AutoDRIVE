@@ -20,9 +20,9 @@ does three things:
 The stock app's own data files are not modified: the plugin is loaded next to them.
 
 > [!NOTE]
-> - Built and tested on the **macOS practice build** of release
+> - The original plugin is built and tested on the **macOS practice build** of release
 >   [`2026-iros`](https://github.com/AutoDRIVE-Ecosystem/AutoDRIVE-RoboRacer-Sim-Racing/releases/tag/2026-iros).
->   The plugin targets that build's assemblies. Other platforms and builds have not been tried.
+>   This fork ports the extension features to Windows IL2CPP using BepInEx; see [Windows setup](README.windows.md).
 > - Prebuilt app: release [`f1tenth_multitrack_v3`](https://github.com/Udog-ILLINOIS/AutoDRIVE/releases/tag/f1tenth_multitrack_v3)
 >   (all features, built from `094f9d5`). The older `f1tenth_multitrack_v1` has track selection only.
 
@@ -30,6 +30,7 @@ The stock app's own data files are not modified: the plugin is loaded next to th
 
 | Feature | What it does |
 |---|---|
+| **Per-wheel slip (Windows HUD branch)** | The right HUD's Slip tab plots lateral vs longitudinal slip for all four wheels, with live dots, short history trails, and peak-slip reference lines. The same wheel readings are exposed in Socket.IO telemetry. |
 | **Track selection** | `-track <name>` launch argument. It enables that track and points the lap timer, checkpoints, collision detection, spawn pose and cameras at it. |
 | **Track switching while running** | A **Map** row in the sim's Menu panel and the `track` command switch tracks without restarting the sim. The car goes to the new track's start pose, and the sim's own reset runs at once (encoders, lap and collision counters). |
 | **Custom tracks** | `build_track.py` turns a drawn track map into sim walls, checkpoints and a spawn pose, plus a matching ROS map. Included: `iros2026`. |
@@ -166,7 +167,7 @@ requirements.txt                 Python dependencies of build_track.py
 
 ## Known limitations
 
-- macOS practice build only; the plugin depends on that build's internal class names.
+- Windows support targets the 2026 IROS IL2CPP practice build; other versions require rebuilding and validation.
 - In the Map list, a long track label leaves a wider gap than intended (cosmetic).
 - The sim does not announce resets or respawns itself. A ROS bridge has to detect them from the frames
   (roboracer's `fast_bridge` does).
